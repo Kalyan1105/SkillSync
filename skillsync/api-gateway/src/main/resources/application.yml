@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: API-GATEWAY
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: user-service-auth
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/auth/**
+
+        - id: user-service-users
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/users/**
+
+        - id: user-service-mentors
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/mentors/**
+
+        - id: session-service
+          uri: lb://SESSION-SERVICE
+          predicates:
+            - Path=/sessions/**
+
+        - id: learning-service-skills
+          uri: lb://LEARNING-SERVICE
+          predicates:
+            - Path=/skills/**
+
+        - id: learning-service-groups
+          uri: lb://LEARNING-SERVICE
+          predicates:
+            - Path=/groups/**
+
+        - id: learning-service-reviews
+          uri: lb://LEARNING-SERVICE
+          predicates:
+            - Path=/reviews/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
